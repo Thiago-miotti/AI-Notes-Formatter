@@ -1,205 +1,210 @@
-# AI-Powered Chatbot
+# 📚 AI Notes Formatter
 
-A fully functional AI-powered chatbot built with a modern full-stack architecture, featuring real-time conversations, markdown support, and a polished user interface.
+An intelligent note formatter for students that transforms basic notes into organized and structured summaries using artificial intelligence.
 
-## 🚀 Features
+## ✨ Features
 
-- **AI-Powered Responses**: Integrated with OpenAI API for intelligent conversation
-- **Real-time Chat Interface**: Modern React-based UI with typing indicators
-- **Context Awareness**: Maintains conversation history across chat sessions
-- **Markdown Support**: Rich text formatting for bot responses
-- **Responsive Design**: Built with Tailwind CSS and shadcn/ui components
-- **Type Safety**: Full TypeScript implementation for both frontend and backend
-- **Modular Architecture**: Clean separation of concerns with proper abstraction
+- **🎯 Intelligent Formatting**: Transforms disorganized notes into clear and structured summaries
+- **📝 Markdown Support**: Formatted output in Markdown with emojis and organized sections
+- **⚡ Modern Interface**: Responsive and intuitive UI with dark mode design
+- **📋 Copy to Clipboard**: Functionality to copy formatted text
+- **🔧 Input Validation**: Form validation and character limits
+- **🚀 Optimized Performance**: Fast response with visual feedback
+
+## 🎬 Demo
+
+Watch the AI Notes Formatter in action:
+
+<video width="100%" controls>
+  <source src="packages/client/public/NotesFormatterDemonstration.mov" type="video/quicktime">
+  Your browser does not support the video tag.
+</video>
+
+_See how raw notes are transformed into organized, structured summaries with just one click!_
 
 ## 🏗️ Architecture
 
-### Backend
-
-- **Express.js** with TypeScript for robust API development
-- **OpenAI API Integration** for AI-powered responses
-- **Modular Structure**: Routes, Controllers, Services, and Repositories
-- **Input Validation** and comprehensive error handling
-- **Conversation Management** with unique session IDs
-
-### Frontend
-
-- **React 18** with TypeScript for type-safe development
-- **Tailwind CSS** for modern, responsive styling
-- **shadcn/ui** components for polished UI elements
-- **React Hook Form** for efficient form state management
-- **Component-based Architecture** with clear separation of concerns
-
-## 📁 Project Structure
+The project uses a **monorepo** architecture with clear separation between client and server:
 
 ```
+NotesFormatter/
 ├── packages/
-│   ├── client/                 # React frontend application
+│   ├── client/          # Frontend React + TypeScript
 │   │   ├── src/
 │   │   │   ├── components/
-│   │   │   │   ├── chat/      # Chat-related components
-│   │   │   │   └── ui/        # Reusable UI components
-│   │   │   ├── lib/           # Utility functions
-│   │   │   └── App.tsx        # Main application component
+│   │   │   │   ├── noteFormatter/  # Main component
+│   │   │   │   └── ui/             # Reusable UI components
+│   │   │   └── App.tsx
 │   │   └── package.json
-│   └── server/                 # Express backend application
-│       ├── controllers/        # Request handlers
-│       ├── services/           # Business logic
-│       ├── repositories/       # Data access layer
-│       ├── routes.ts          # API route definitions
-│       └── index.ts           # Server entry point
-├── package.json                # Root package configuration
+│   └── server/          # Backend Node.js + Express
+│       ├── controllers/  # API controllers
+│       ├── services/     # Business logic
+│       ├── llm/         # AI integration
+│       └── package.json
 └── README.md
 ```
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies Used
 
-- **Frontend**: React, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form
-- **Backend**: Node.js, Express, TypeScript, OpenAI API
-- **Build Tools**: Vite, Bun
-- **Development**: ESLint, TypeScript compiler
+### Frontend
 
-## 🚀 Getting Started
+- **React 19** - Main framework
+- **TypeScript** - Static typing
+- **TailwindCSS** - Styling
+- **React Hook Form** - Form management
+- **React Markdown** - Markdown rendering
+- **Axios** - HTTP client
+- **Radix UI** - Accessible components
+- **Sonner** - Toast notifications
+
+### Backend
+
+- **Node.js** - JavaScript runtime
+- **Express** - Web framework
+- **TypeScript** - Static typing
+- **Zod** - Schema validation
+- **OpenAI API** - GPT-4o-mini integration
+- **Bun** - Runtime and package manager
+
+## 🚀 How to Use
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- Bun package manager
+- Node.js 18+ or Bun
 - OpenAI API key
 
 ### Installation
 
 1. **Clone the repository**
 
-   ```bash
-   git clone git@github.com:Thiago-miotti/AI-Powered-Chatbot.git
-   cd Chatbot
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   bun install
-   ```
-
-3. **Set up environment variables**
-   Create a `.env` file in the server directory:
-
-   ```env
-   OPENAI_API_KEY=your_openai_api_key_here
-   PORT=3001
-   ```
-
-4. **Start the development servers**
-
-   **Backend (Terminal 1):**
-
-   ```bash
-   cd packages/server
-   bun run dev
-   ```
-
-   **Frontend (Terminal 2):**
-
-   ```bash
-   cd packages/client
-   bun run dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:5173` to access the chatbot interface
-
-## 📱 Usage
-
-1. **Start a Conversation**: Type your message in the input field and press Enter
-2. **View Responses**: The AI will respond with intelligent, contextual replies
-3. **Continue Chatting**: Maintain conversation context across multiple exchanges
-4. **Rich Formatting**: Enjoy markdown-formatted responses for better readability
-
-## 🔧 API Endpoints
-
-### POST `/api/chat`
-
-Send a message and receive an AI-generated response.
-
-**Request Body:**
-
-```json
-{
-   "prompt": "Your message here",
-   "conversationId": "optional-conversation-id"
-}
+```bash
+git clone <repository-url>
+cd NotesFormatter
 ```
 
-**Response:**
-
-```json
-{
-   "response": "AI-generated response",
-   "conversationId": "conversation-id"
-}
-```
-
-## 🏛️ Architecture Principles
-
-This project demonstrates several key software engineering principles:
-
-- **Separation of Concerns**: Clear boundaries between UI, business logic, and data access
-- **Abstraction**: Public interfaces hide implementation details
-- **Modularity**: Reusable components and services
-- **Type Safety**: Full TypeScript implementation for better development experience
-- **Error Handling**: Comprehensive error management throughout the stack
-
-## 🎨 Component Architecture
-
-### Frontend Components
-
-- **`ChatBot`**: Main chat container and state management
-- **`ChatInput`**: Message input with form validation
-- **`ChatMessages`**: Message display with auto-scrolling
-- **`TypingIndicator`**: Real-time typing simulation
-
-### Backend Modules
-
-- **Routes**: API endpoint definitions
-- **Controllers**: Request/response handling
-- **Services**: Business logic and OpenAI integration
-- **Repositories**: Data persistence and conversation management
-
-## 🚀 Development
-
-### Available Scripts
-
-**Root:**
+2. **Install client dependencies**
 
 ```bash
-bun install          # Install all dependencies
+cd packages/client
+npm install
 ```
 
-**Client:**
+3. **Install server dependencies**
 
 ```bash
-bun run dev         # Start development server
-bun run build       # Build for production
-bun run preview     # Preview production build
+cd ../server
+npm install
 ```
 
-**Server:**
+4. **Set up environment variables**
 
 ```bash
-bun run dev         # Start development server
-bun run build       # Build TypeScript
-bun start           # Start production server
+# In the packages/server directory
+cp .env.example .env
+# Add your OpenAI API key
+OPENAI_API_KEY=your_api_key_here
 ```
+
+### Running the Project
+
+1. **Start the server**
+
+```bash
+cd packages/server
+npm run dev
+```
+
+2. **Start the client**
+
+```bash
+cd ../client
+npm run dev
+```
+
+3. **Access the application**
+
+```
+http://localhost:5173
+```
+
+## 📖 How It Works
+
+### 1. User Interface
+
+- **Input Area**: Paste your raw notes in the text field
+- **Format Button**: Click to process the notes
+- **Output Area**: View the formatted result in Markdown
+
+### 2. Processing
+
+- **Validation**: The system validates the input (minimum 1 character, maximum 10,000)
+- **AI Processing**: Notes are sent to GPT-4o-mini
+- **Formatting**: AI reorganizes content following specific instructions
+
+### 3. AI Formatting
+
+The AI follows specific instructions to format notes:
+
+- **📌 Class Title**: Extracted and formatted as H1
+- **📅 Date and 👨‍🏫 Professor**: Included when available
+- **📖 Content**: Organized in numbered sections with emojis
+- **📝 Final Summary**: Paragraph summarizing the main points
+
+## 🎨 Usage Example
+
+### Input (Raw Notes)
+
+```
+math class today with prof silva
+quadratic function f(x) = ax² + bx + c
+vertex of parabola
+discriminant delta = b² - 4ac
+roots of equation
+```
+
+### Output (Formatted)
+
+```markdown
+# 📚 Quadratic Function
+
+**📅 Date**: Today  
+**👨‍🏫 Professor**: Silva
+
+## 📖 Class Content
+
+1. **🔹 Definition of Quadratic Function**
+   - General form: f(x) = ax² + bx + c
+
+2. **🔹 Parabola Characteristics**
+   - 📋 Vertex of parabola
+   - 🔑 Discriminant: Δ = b² - 4ac
+
+3. **🔹 Equation Solving**
+   - 📂 Calculation of equation roots
+
+## 📝 Final Summary
+
+The class covered the fundamentals of quadratic functions, including their general form, parabola characteristics through vertex and discriminant, as well as methods to find equation roots.
+```
+
+## 🔧 Advanced Configuration
+
+### Customizing AI Instructions
+
+Edit the file `packages/server/llm/prompts/formatterInstructions.txt` to modify how the AI formats notes.
+
+### Adjusting AI Parameters
+
+In the file `packages/server/services/formatter.service.ts`, you can adjust:
+
+- **Model**: Change `gpt-4o-mini` to other models
+- **Temperature**: Control creativity (0.2 = more conservative)
+- **Max Tokens**: Limit response size
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+1. Fork the project
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

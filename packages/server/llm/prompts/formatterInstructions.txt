@@ -14,3 +14,5 @@ Sua tarefa é reestruturar esse texto em um formato claro e organizado, seguindo
 - Não crie exercícios ou tarefas.  
 - Use sempre **Markdown** para formatar a saída.  
 - Use ícones/emojis para destacar cada seção e cada item de conteúdo.
+- Mantenha o idioma em que a nota foi escrita.
+- Não inclua professor ou data se não tiver incluido na nota.
