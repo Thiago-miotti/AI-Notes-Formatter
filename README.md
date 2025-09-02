@@ -15,10 +15,7 @@ An intelligent note formatter for students that transforms basic notes into orga
 
 Watch the AI Notes Formatter in action:
 
-<video width="100%" controls>
-  <source src="packages/client/public/NotesFormatterDemonstration.mov" type="video/quicktime">
-  Your browser does not support the video tag.
-</video>
+![AI Notes Formatter Demo](packages/client/public/NotesFormatterDemonstration.gif)
 
 _See how raw notes are transformed into organized, structured summaries with just one click!_
 
@@ -78,7 +75,7 @@ NotesFormatter/
 1. **Clone the repository**
 
 ```bash
-git clone <repository-url>
+git clone git@github.com:Thiago-miotti/AI-Notes-Formatter.git
 cd NotesFormatter
 ```
 
