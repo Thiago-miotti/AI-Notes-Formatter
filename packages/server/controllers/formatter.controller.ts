@@ -1,17 +1,16 @@
 import type { Request, Response } from 'express';
-import { chatService } from '../services/chat.service';
 import z from 'zod';
+import { formatterService } from '../services/formatter.service';
 
 const chatSchema = z.object({
    prompt: z
       .string()
       .trim()
       .min(1, 'Prompt is required.')
-      .max(1000, 'Prompt is too long (Max is 1000 characters)'),
-   conversationId: z.string().uuid(),
+      .max(10000, 'Prompt is too long (Max is 10000 characters)'),
 });
 
-export const chatController = {
+export const formatterController = {
    async sendMessage(req: Request, res: Response) {
       const parseResult = chatSchema.safeParse(req.body);
 
@@ -21,8 +20,8 @@ export const chatController = {
       }
 
       try {
-         const { prompt, conversationId } = req.body;
-         const response = await chatService.sendMessage(prompt, conversationId);
+         const { prompt } = req.body;
+         const response = await formatterService.sendMessage(prompt);
 
          res.json({ message: response.message });
       } catch (error) {

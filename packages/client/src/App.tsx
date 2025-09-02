@@ -1,9 +1,12 @@
-import ChatBot from './components/chat/ChatBot';
+import NoteFormatter from './components/noteFormatter/NoteFormatter';
+import { Toaster } from '@/components/ui/sonner';
 
 function App() {
    return (
-      <div className="p-4 h-screen">
-         <ChatBot />
+      <div className="h-screen bg-gray-900">
+         <NoteFormatter />
+
+         <Toaster position="bottom-left" />
       </div>
    );
 }

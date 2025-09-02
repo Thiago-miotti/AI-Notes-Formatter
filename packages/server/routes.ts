@@ -1,6 +1,6 @@
-import express from 'express';
 import type { Request, Response } from 'express';
-import { chatController } from './controllers/chat.controller';
+import express from 'express';
+import { formatterController } from './controllers/formatter.controller';
 
 const router = express.Router();
 
@@ -12,6 +12,6 @@ router.get('/api/hello', (req: Request, res: Response) => {
    res.json({ message: 'Hello world!' });
 });
 
-router.post('/api/chat', chatController.sendMessage);
+router.post('/api/formatter', formatterController.sendMessage);
 
 export default router;
